@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -141,6 +140,420 @@ button{
  font-weight:bold;
  margin:7px;
  box-shadow:0 5px 25px #d946a044;
+}
+
+.btn:hover{
+ transform:translateY(-4px);
+ box-shadow:0 8px 30px #e34da888;
+}
+
+.outline{
+ background:transparent;
+ border:1px solid #ff83c2;
+ color:#ffb1d8;
+ border-radius:30px;
+ padding:13px 23px;
+ margin:7px;
+}
+
+.code{
+ background:#080812;
+ color:#a9f5c2;
+ padding:20px;
+ border-radius:15px;
+ text-align:left;
+ font-family:monospace;
+ line-height:2;
+ overflow:auto;
+}
+
+.pink{color:#ff83c2}
+.small{font-size:13px;color:#958aa7}
+
+.heartbig{
+ font-size:65px;
+ animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+ 50%{transform:scale(1.2)}
+}
+
+#compliment{
+ color:#ffb0d5;
+ font-size:21px;
+ min-height:75px;
+}
+
+/* FLOATING PHOTO */
+.photo-container{
+ width:210px;
+ height:210px;
+ margin:30px auto;
+ perspective:1000px;
+ animation:photoFloat 4s ease-in-out infinite;
+}
+
+.floating-photo{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ border-radius:50%;
+ border:4px solid #ff83c2;
+ box-shadow:0 0 20px #ff83c2,
+ 0 0 50px #d946a0;
+ animation:photoRotate 12s linear infinite;
+}
+
+@keyframes photoFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-25px)}
+}
+
+@keyframes photoRotate{
+ 0%{transform:rotateY(0deg)}
+ 100%{transform:rotateY(360deg)}
+}
+
+/* MUSIC BUTTON */
+.music-control{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ z-index:999;
+ background:linear-gradient(135deg,#d946a0,#8547df);
+ color:white;
+ border:1px solid #ffb1d8;
+ padding:13px 18px;
+ border-radius:30px;
+ box-shadow:0 0 20px #ff83c288;
+}
+
+.music-playing{
+ animation:musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse{
+ 50%{box-shadow:0 0 30px #ff83c2}
+}
+
+footer{
+ padding:30px;
+ text-align:center;
+ color:#746c85;
+ font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- MUSIK BACKGROUND -->
+<audio id="backgroundMusic" loop preload="auto"></audio>
+
+<button class="music-control" id="musicButton">
+🎵 TOUCH TO PLAY
+</button>
+
+<nav>
+ <div class="logo">THE_GOKS.EXE ❤️</div>
+ <button onclick="home()">HOME ↗</button>
+</nav>
+
+<!-- HALAMAN 1 -->
+<section id="home" class="active">
+ <div class="tag">INITIALIZING FEELINGS...</div>
+ <div class="heartbig">💗</div>
+
+ <h1>Hai, <span id="hername">Kamu</span>.</h1>
+
+ <div class="photo-container">
+  <img class="floating-photo"
+  id="mainPhoto"
+  src=""
+  alt="Special Photo">
+ </div>
+
+ <p>
+ Aku sebenarnya sedang mengerjakan sebuah project.
+ Tapi entah kenapa, sejak mengenal kamu,
+ pikiranku selalu redirect ke satu alamat...
+ </p>
+
+ <div class="code">
+ const perasaan = "Kamu";<br>
+ let hati = "Available";<br><br>
+ if (bertemuKamu) {<br>
+ &nbsp;&nbsp;hati = "Falling in Love";<br>
+ &nbsp;&nbsp;return "❤️";<br>
+ }
+ </div>
+
+ <p class="pink">Mau tahu kelanjutan programnya?</p>
+ <button class="btn" onclick="go('page2')">RUN PROGRAM ❤️</button>
+</section>
+
+<!-- HALAMAN 2 -->
+<section id="page2">
+ <div class="tag">CHAPTER 01 / THE BEGINNING</div>
+
+ <h1>Kamu itu seperti <span>syntax</span>...</h1>
+
+ <div class="card">
+ <p>
+ Karena setiap kali aku melihatmu, rasanya seperti menemukan
+ kode yang selama ini hilang dari project hidupku.
+ </p>
+
+ <div class="code">
+ while(true) {<br>
+ &nbsp;&nbsp;thinkingAboutYou();<br>
+ &nbsp;&nbsp;missingYou();<br>
+ }
+ </div>
+
+ <p style="margin-top:20px">
+ Bahkan kalau komputerku mati, namamu masih berjalan
+ di background pikiranku.
+ </p>
+ </div>
+
+ <button class="btn" onclick="go('page3')">NEXT CHAPTER →</button>
+ <button class="outline" onclick="go('home')">KEMBALI</button>
+</section>
+
+<!-- HALAMAN 3 -->
+<section id="page3">
+ <div class="tag">CHAPTER 02 / COMPLIMENT GENERATOR</div>
+
+ <h1>Love <span>Compiler</span> 💻</h1>
+
+ <p>
+ Aku punya banyak kalimat yang ingin kusampaikan.
+ Coba jalankan compiler ini.
+ </p>
+
+ <div class="card">
+ <div class="code">
+ console.log("Searching for someone special...");
+ </div>
+
+ <h2 id="compliment">Menunggu perintah...</h2>
+
+ <button class="btn" onclick="generate()">COMPILE✨</button>
+ </div>
+
+ <button class="btn" onclick="go('page4')">LANJUT →</button>
+</section>
+
+<!-- HALAMAN 4 -->
+<section id="page4">
+ <div class="tag">CHAPTER 03 / DATABASE OF FEELINGS</div>
+
+ <h1>Aku punya <span>database</span>...</h1>
+
+ <div class="card">
+ <div class="heartbig">💝</div>
+ <h2>Database: My Heart</h2>
+ <br>
+
+ <div class="code">
+ SELECT * FROM feelings<br>
+ WHERE person = 'YOU';<br><br>
+ STATUS: FOUND ❤️<br>
+ ERROR: Cannot forget you.
+ </div>
+
+ <p style="margin-top:20px">
+ Kalau kamu bertanya siapa yang paling sering muncul
+ dalam pikiranku, jawabannya cuma satu:
+ kamu, tanpa perlu query kedua.
+ </p>
+ </div>
+
+ <button class="btn" onclick="go('page5')">ADA SESUATU LAGI →</button>
+</section>
+
+<!-- HALAMAN 5 -->
+<section id="page5">
+ <div class="tag">CHAPTER 04 / DIGITAL LETTER</div>
+
+ <h1>Dear <span>Kamu...</span></h1>
+
+ <div class="card">
+ <p>
+ Aku memang bukan programmer yang bisa membuat aplikasi
+ tanpa bug. Aku juga bukan seseorang yang punya semua
+ jawaban.
+ </p>
+
+ <p>
+ Tapi aku ingin mengenalmu lebih jauh.
+ Bukan hanya saat kamu sedang bahagia,
+ tetapi juga saat harimu sedang tidak baik-baik saja.
+ </p>
+
+ <p>
+ Aku tidak mau menjanjikan sesuatu yang belum bisa
+ kubuktikan. Aku hanya ingin memberikan kesempatan
+ untuk saling mengenal, perlahan-lahan.
+ </p>
+
+ <p class="pink">
+ Signed: A Boy Who Wants To Know You More. ❤️
+ </p>
+ </div>
+
+ <button class="btn" onclick="go('page6')">FINAL QUESTION 💗</button>
+</section>
+
+<!-- HALAMAN 6 -->
+<section id="page6">
+ <div class="tag">FINAL CHAPTER / THE QUESTION</div>
+
+ <div class="heartbig">💗</div>
+
+ <h1>Can I be your <span>favorite notification?</span></h1>
+
+ <p>
+ Aku tidak sedang meminta jawaban yang sempurna.
+ Aku hanya ingin tahu apakah ada kesempatan
+ untuk mengenalmu lebih dekat?
+ </p>
+
+ <div class="card">
+ <h2>Will you give me a chance?</h2>
+ <br>
+
+ <button class="btn" onclick="yes()">YES, WHY NOT? ❤️</button>
+ <button class="outline" onclick="maybe()">LET ME THINK 🤭</button>
+
+ <h3 id="answer" class="pink" style="margin-top:25px"></h3>
+ </div>
+
+ <p class="small">No pressure. Good things take time. ❤️</p>
+</section>
+
+<footer>
+ THE-GOKS.EXE © 2026 | Compiled With Feelings ❤️
+</footer>
+
+<script>
+
+/* ==================================
+   PENGATURAN FOTO DAN MUSIK
+   GANTI LINK DI BAGIAN INI SAJA
+================================== */
+
+const CONFIG = {
+ PHOTO_URL: "https://basepic.com/rFsvHN2w/Screenshot_20261213_151915.jpg",
+ MUSIC_URL: "https://basepic.com/JuNwfwvA"
+};
+
+/* ==================================
+   PASANG FOTO DAN MUSIK
+================================== */
+
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+document.getElementById("mainPhoto").src = CONFIG.PHOTO_URL;
+music.src = CONFIG.MUSIC_URL;
+
+/* ==================================
+   AUTOPLAY SETELAH SENTUHAN PERTAMA
+================================== */
+
+let musicStarted = false;
+
+async function startMusic(){
+ if(musicStarted) return;
+
+ try{
+  await music.play();
+  musicStarted = true;
+  musicButton.innerHTML = "🎵 PAUSE MUSIC";
+  musicButton.classList.add("music-playing");
+ }catch(error){
+  musicButton.innerHTML = "🎵 TOUCH TO PLAY";
+ }
+}
+
+function toggleMusic(){
+ if(music.paused){
+  startMusic();
+ }else{
+  music.pause();
+ }
+}
+
+document.addEventListener("pointerdown",()=>{
+ startMusic();
+},{once:true});
+
+musicButton.addEventListener("click",toggleMusic);
+
+music.addEventListener("play",()=>{
+ musicButton.innerHTML="🎵 PAUSE MUSIC";
+ musicButton.classList.add("music-playing");
+});
+
+music.addEventListener("pause",()=>{
+ musicButton.innerHTML="🎵 PLAY MUSIC";
+ musicButton.classList.remove("music-playing");
+});
+
+/* ==================================
+   NAVIGASI HALAMAN
+================================== */
+
+const pages=["home","page2","page3","page4","page5","page6"];
+
+function go(id){
+ pages.forEach(p=>{
+  document.getElementById(p).classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function home(){
+ go("home");
+}
+
+/* ==================================
+   GOMBALAN GENERATOR
+================================== */
+
+const compliments=[
+ "Kamu bukan JavaScript, tapi berhasil membuat hatiku terus berjalan. ❤️",
+ "Kalau cinta itu sebuah function, kamu adalah return value terbaikku.",
+ "Kamu seperti WiFi, ketika dekat kamu, koneksiku terasa sempurna.",
+ "Aku tidak butuh dark mode, karena senyummu sudah cukup menerangi hariku.",
+ "Kamu bukan error, tapi satu-satunya exception yang ingin aku pertahankan.",
+ "Kalau hatiku sebuah server, kamu adalah satu-satunya user dengan akses istimewa.",
+ "Aku tidak bisa menjanjikan unlimited storage, tapi memoriku selalu punya tempat untukmu.",
+ "Kamu itu seperti password yang kuat, sulit ditebak tetapi selalu ingin kuingat."
+];
+
+function generate(){
+ const el=document.getElementById("compliment");
+ el.textContent="Compiling feelings...";
+
+ setTimeout(()=>{
+  el.textContent=compliments[
+   Math.floor(Math.random()*compliments.length)
+  ];
+ },500);
+}
+
+/* ==================================
+   JAWABAN
+================================== */
+
 function yes(){
  document.getElementById("answer").innerHTML=
  "❤️ RESPONSE: SUCCESS!<br>New chapter unlocked. Semoga kita bisa saling mengenal lebih jauh. 🥰";
@@ -214,5 +627,4 @@ if(name && name.trim()){
 
 </script>
 </body>
-  </html>
-   
+</html>
