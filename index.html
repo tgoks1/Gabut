@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE_GOKS.EXE | A Programmer's Love</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#090714;
+ color:white;
+ font-family:'Segoe UI',sans-serif;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(circle at 20% 20%,#702b8b55,transparent 40%),
+ radial-gradient(circle at 80% 80%,#e83e8950,transparent 40%);
+ z-index:-2;
+}
+
+#particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+}
+
+.heart{
+ position:absolute;
+ color:#ff75b5;
+ animation:float 8s linear infinite;
+ opacity:.6;
+}
+
+@keyframes float{
+ from{transform:translateY(105vh) rotate(0deg);opacity:0}
+ 20%{opacity:.8}
+ to{transform:translateY(-10vh) rotate(360deg);opacity:0}
+}
+
+nav{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:22px 8%;
+ border-bottom:1px solid #ffffff15;
+ position:sticky;
+ top:0;
+ background:#0b0818dd;
+ backdrop-filter:blur(15px);
+ z-index:10;
+}
+
+.logo{
+ color:#ff83c2;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+nav button{
+ background:transparent;
+ color:white;
+ border:1px solid #ff83c255;
+ padding:9px 15px;
+ border-radius:20px;
+}
+
+section{
+ min-height:90vh;
+ padding:100px 8%;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ animation:appear .7s ease;
+}
+
+section.active{display:flex}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.tag{
+ color:#ff83c2;
+ letter-spacing:4px;
+ font-size:12px;
+ margin-bottom:20px;
+}
+
+h1{
+ font-size:clamp(40px,8vw,75px);
+ line-height:1.1;
+ margin-bottom:25px;
+}
+
+h1 span{
+ color:#ff83c2;
+ text-shadow:0 0 30px #ff3b9d88;
+}
+
+p{
+ color:#c9bfd9;
+ line-height:1.9;
+ max-width:600px;
+ margin-bottom:25px;
+}
+
+.card{
+ width:min(100%,600px);
+ padding:35px;
+ background:#ffffff0b;
+ border:1px solid #ffffff20;
+ border-radius:25px;
+ backdrop-filter:blur(15px);
+ box-shadow:0 15px 60px #0005;
+ margin:15px 0;
+}
+
+button{
+ cursor:pointer;
+ transition:.3s;
+}
+
+.btn{
+ background:linear-gradient(135deg,#d946a0,#8547df);
+ color:white;
+ border:0;
+ border-radius:30px;
+ padding:14px 25px;
+ font-weight:bold;
+ margin:7px;
+ box-shadow:0 5px 25px #d946a044;
+function yes(){
+ document.getElementById("answer").innerHTML=
+ "❤️ RESPONSE: SUCCESS!<br>New chapter unlocked. Semoga kita bisa saling mengenal lebih jauh. 🥰";
+
+ confetti();
+}
+
+function maybe(){
+ document.getElementById("answer").innerHTML=
+ "🤭 RESPONSE: PROCESSING...<br>Take your time. Aku tidak akan buru-buru.";
+}
+
+/* ==================================
+   CONFETTI
+================================== */
+
+function confetti(){
+ for(let i=0;i<35;i++){
+  let h=document.createElement("div");
+
+  h.innerHTML=["❤️","💗","💕","✨"][Math.floor(Math.random()*4)];
+  h.style.position="fixed";
+  h.style.left=Math.random()*100+"vw";
+  h.style.top="-30px";
+  h.style.fontSize="24px";
+  h.style.zIndex="100";
+  h.style.pointerEvents="none";
+
+  document.body.appendChild(h);
+
+  let duration=2000+Math.random()*2000;
+
+  h.animate([
+   {transform:"translateY(0) rotate(0deg)",opacity:1},
+   {transform:"translateY(100vh) rotate(500deg)",opacity:0}
+  ],{duration:duration});
+
+  setTimeout(()=>h.remove(),duration);
+ }
+}
+
+/* ==================================
+   FLOATING HEARTS
+================================== */
+
+function createHeart(){
+ const heart=document.createElement("div");
+
+ heart.className="heart";
+ heart.innerHTML=["♥","♡","💗","✨"][Math.floor(Math.random()*4)];
+ heart.style.left=Math.random()*100+"%";
+ heart.style.fontSize=(12+Math.random()*25)+"px";
+ heart.style.animationDuration=(5+Math.random()*7)+"s";
+
+ document.getElementById("particles").appendChild(heart);
+
+ setTimeout(()=>heart.remove(),12000);
+}
+
+setInterval(createHeart,450);
+
+/* ==================================
+   PERSONALIZE NAMA
+================================== */
+
+const name=prompt("MASUKAN NAMAMU? (isi)");
+
+if(name && name.trim()){
+ document.getElementById("hername").textContent=name.trim();
+}
+
+</script>
+</body>
+  </html>
+   
